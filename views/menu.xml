@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem id="maintenance_monthly_wizard_menu"
+              name="Maintenance Monthly Wizard"
+              parent="maintenance.maintenance_reporting"
+              action="action_maintenance_report_wizard"/>
+
+
+</odoo>

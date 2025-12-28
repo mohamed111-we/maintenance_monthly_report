@@ -1,0 +1,190 @@
+<odoo>
+    <record id="report_maintenance_with_images_action" model="ir.actions.report">
+        <field name="name">Maintenance Report</field>
+        <field name="model">maintenance.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_monthly_report.report_maintenance_with_images</field>
+        <field name="report_file">maintenance_monthly_report.report_maintenance_with_images</field>
+        <field name="print_report_name">'Maintenance_Report_' + (object.maintenance_project_id.name or '')</field>
+        <field name="binding_model_id" ref="model_maintenance_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_maintenance_with_images">
+        <t t-call="web.basic_layout">
+            <style type="text/css">
+                .cover-page {
+                    background-image: url('/maintenance_monthly_report/static/src/img/meraki_cover.jpeg');
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    width: 210mm;
+                    height: 297mm;
+                    margin: 0;
+                    padding: 0;
+                    position: relative;
+                    page-break-after: always;
+                }
+                .cover-content {
+                    position: absolute;
+                    bottom: 40mm;
+                    right: 20mm;
+                    text-align: right;
+                    color: white;
+                }
+                .cover-content h1 { font-size: 28px; margin: 0 0 5px 0; }
+                .cover-content h2 { font-size: 18px; margin: 0; font-weight: normal; }
+
+                .second-page {
+                    padding: 40px 50px;
+                    text-align: center;
+                    page-break-after: always;
+                }
+                .second-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; }
+                .header-left { display: flex; align-items: center; gap: 10px; text-align: left; }
+                .header-left img { height: 45px; }
+                .header-text span { font-size: 12px; color: #555; }
+                .header-right { font-size: 12px; color: #555; }
+                .center-logo img { height: 120px; margin-bottom: 50px; }
+                .report-title { font-size: 20px; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid #000; display: inline-block; padding-bottom: 5px; }
+                .report-period { font-size: 14px; margin-bottom: 120px; }
+                .prepared-by { font-size: 14px; }
+                .prepared-by span { text-decoration: underline; font-size: 13px; }
+
+                .daily-page {
+                    position: relative;
+                    width: 210mm;
+                    height: 297mm;
+                    page-break-after: always;
+                }
+                .daily-left { position: absolute; left: 0; top: 0; width: 50%; height: 100%; background-color: #0b2c4d; }
+                .daily-right { position: absolute; right: 0; top: 0; width: 50%; height: 100%; background-color: #ffffff; }
+                .daily-title {
+                    position: absolute;
+                    top: 45%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 28px;
+                    font-weight: bold;
+                    letter-spacing: 2px;
+                    color: #0b2c4d;
+                    background-color: #fff;
+                    padding: 15px 40px;
+                    border-radius: 4px;
+                    white-space: nowrap;
+                }
+                .daily-separator {
+                    position: absolute;
+                    top: 55%;
+                    left: 0;
+                    width: 100%;
+                    height: 4px;
+                    background: linear-gradient(to right, #0b2c4d 50%, #ffffff 50%);
+                }
+
+                .maintenance-page {
+                    padding: 40px 60px;
+                    position: relative;
+                    page-break-after: always;
+                }
+                .maintenance-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 60px;
+                }
+                .maintenance-header-left { display: flex; align-items: center; gap: 15px; }
+                .maintenance-header-left img { height: 50px; }
+                .maintenance-header-left div strong { font-size: 18px; }
+                .maintenance-header-left div span { font-size: 12px; color: #555; }
+                .maintenance-header-right { font-size: 14px; color: #333; }
+
+                .category-title { text-align: center; margin-bottom: 50px; font-size: 26px; color: #0b2c4d; font-weight: bold; }
+                .description { text-align: center; font-size: 18px; margin-bottom: 70px; color: #333; line-height: 1.6; }
+                .images-side { display: flex; justify-content: space-around; align-items: center; margin-bottom: 50px; }
+                .image-box { margin: 0 auto; width: 250px; height: 250px; border: 3px solid #ddd; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+                .image-box img { width: 100%; height: 100%; object-fit: cover; }
+                .image-label { margin-top: 15px; font-size: 20px; font-weight: bold; color: #0b2c4d; text-align: center; }
+            </style>
+
+            <t t-foreach="docs" t-as="doc">
+                <div class="page cover-page">
+                    <div class="cover-content">
+                        <h1>Monthly Report</h1>
+                        <h2>
+                            <t t-esc="time.strftime('%B')"/>
+                            <t t-esc="time.strftime('%Y')"/>
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="page second-page">
+                    <div class="second-header">
+                        <div class="header-left">
+                            <img src="/maintenance_monthly_report/static/src/img/meraki.jpeg"/>
+                            <div class="header-text">
+                                <strong>MERAKI</strong><br/>
+                                <span>FACILITIES MANAGEMENT</span>
+                            </div>
+                        </div>
+                        <div class="header-right">MFM/OM/Form/CMWR/V- 12</div>
+                    </div>
+
+                    <div class="center-logo"><img src="/maintenance_monthly_report/static/src/img/valu.jpeg"/></div>
+
+                    <div class="report-title">
+                        <t t-esc="time.strftime('%B')"/>
+                        <t t-esc="time.strftime('%Y')"/> – Weekly Report
+                    </div>
+
+                    <div class="report-period">
+                        Period: <t t-esc="doc.date_from or '01-12-2025'"/> To <t t-esc="doc.date_to or '25-12-2025'"/>
+                    </div>
+
+                    <div class="prepared-by">
+                        <span>Prepared By:</span><br/>
+                        <strong><t t-esc="env.user.name"/></strong>
+                    </div>
+                </div>
+
+                <div class="page daily-page">
+                    <div class="daily-left"></div>
+                    <div class="daily-right"></div>
+                    <div class="daily-title">Daily Works</div>
+                    <div class="daily-separator"></div>
+                </div>
+
+                <div class="page maintenance-page">
+                    <div class="maintenance-header">
+                        <div class="maintenance-header-left">
+                            <img src="/maintenance_monthly_report/static/src/img/meraki.jpeg"/>
+                            <div>
+                                <strong>MERAKI</strong><br/>
+                                <span>FACILITIES MANAGEMENT</span>
+                            </div>
+                        </div>
+                        <div class="maintenance-header-right">MFM/OM/Form/CMWR/V- 12</div>
+                    </div>
+
+                    <div class="category-title">No Category</div>
+                    <div class="description">Unit's keylock has been changed.</div>
+
+                    <div class="images-side">
+                        <div>
+                            <div class="image-box">
+                                <img src="/maintenance_monthly_report/static/src/img/placeholder_before.jpeg"/>
+                            </div>
+                            <div class="image-label">Before</div>
+                        </div>
+                        <div>
+                            <div class="image-box">
+                                <img src="/maintenance_monthly_report/static/src/img/placeholder_after.jpeg"/>
+                            </div>
+                            <div class="image-label">After</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
